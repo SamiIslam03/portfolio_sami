@@ -1,737 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sami Islam — Researcher & UX Designer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samiul Islam: sensing, ML and UX</title>
+<meta name="description" content="Samiul Islam builds sensing systems and the apps around them: a Bangla Sign Language glove, the ScabieSense screening app, WiFi sensing and more.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Samiul Islam: sensing, ML and UX">
+<meta property="og:description" content="Samiul Islam builds sensing systems and the apps around them: a Bangla Sign Language glove, the ScabieSense screening app, WiFi sensing and more.">
+<meta property="og:image" content="assets/img/glove-wide.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317181c'/%3E%3Ctext x='29' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%23fbfaf7'%3Es%3C/text%3E%3Ccircle cx='46' cy='41' r='5' fill='%23e03a3e'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261231i">
 </head>
-<body>
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">SAMI<span class="dot">.</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
-            </ul>
-        </div>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html" aria-label="Sami, home"><span class="sig">sami<svg class="sig-line" viewBox="70 -14 62 44" aria-hidden="true"><path d="M72.37,26.34 L73.88,25.35 L75.28,24.27 L76.66,23.20 L78.02,22.12 L79.38,21.06 L80.74,20.02 L82.10,18.98 L83.46,17.96 L84.82,16.95 L86.17,15.95 L87.53,14.97 L88.90,13.99 L90.26,13.03 L91.63,12.08 L93.00,11.15 L94.38,10.22 L95.76,9.30 L97.14,8.39 L98.53,7.50 L99.92,6.61 L101.32,5.73 L102.73,4.86 L104.15,4.00 L105.57,3.14 L107.00,2.30 L108.44,1.46 L109.89,0.63 L111.35,-0.19 L112.82,-1.01 L114.30,-1.82 L115.79,-2.63 L117.29,-3.44 L118.80,-4.26 L120.31,-5.11 L121.82,-6.01 L123.45,-6.55 L125.10,-7.08 L126.77,-7.58 L128.44,-8.06 L130.13,-8.52 L129.87,-9.48 L128.17,-9.02 L126.48,-8.54 L124.81,-8.03 L123.15,-7.51 L121.50,-6.96 L119.74,-6.73 L118.01,-6.40 L116.31,-6.00 L114.62,-5.54 L112.95,-5.05 L111.29,-4.52 L109.65,-3.95 L108.02,-3.34 L106.41,-2.70 L104.81,-2.02 L103.23,-1.30 L101.66,-0.56 L100.12,0.23 L98.59,1.04 L97.08,1.89 L95.58,2.77 L94.11,3.69 L92.66,4.64 L91.22,5.62 L89.81,6.64 L88.42,7.68 L87.05,8.76 L85.70,9.87 L84.38,11.01 L83.08,12.17 L81.80,13.37 L80.54,14.60 L79.31,15.86 L78.11,17.15 L76.93,18.47 L75.78,19.82 L74.66,21.20 L73.57,22.61 L72.53,24.07 L71.63,25.66Z"/></svg></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#papers">Papers</a></li>
+        <li><a class="cv-btn" href="Samiul_Islam_CV.pdf" download>CV</a></li>
+      </ul>
     </nav>
-
-    <section class="hero" id="hero">
-        <div class="hero-container">
-            <div class="hero-badge reveal">
-                <span class="badge-dot"></span>
-                <span>Researcher at CPI Lab, IAT, BUET</span>
-            </div>
-
-            <h1 class="hero-headline reveal">
-                <span class="line">Researcher &</span>
-                <span class="line">UX Designer building</span>
-                <span class="line"><em>meaningful</em> technology.</span>
-            </h1>
-
-            <div class="hero-bottom reveal">
-                <div class="hero-bio">
-                    <p>I design and build AI-powered assistive technologies and user experiences that bridge cutting-edge research with real human needs.</p>
-                </div>
-                <div class="hero-profile">
-                    <div class="profile-img-wrap">
-                        <img src="Images/profile_ph.png" alt="A. S. M. Samiul Islam" loading="eager">
-                    </div>
-                    <div class="hero-meta">
-                        <span class="meta-item"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</span>
-                        <span class="meta-item"><i class="fas fa-graduation-cap"></i> MSc @ IAT, BUET · 3.67 GPA</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero-scroll reveal">
-                <span>SCROLL TO EXPLORE</span>
-                <div class="scroll-line"></div>
-            </div>
-        </div>
-    </section>
-
-    <div class="marquee-section">
-        <div class="marquee-track">
-            <div class="marquee-content">
-                <span>HCI &amp; ACCESSIBILITY</span><span class="sep">&#9670;</span>
-                <span>UX RESEARCH</span><span class="sep">&#9670;</span>
-                <span>EMBEDDED SYSTEMS</span><span class="sep">&#9670;</span>
-                <span>TinyML</span><span class="sep">&#9670;</span>
-                <span>WIFI SENSING</span><span class="sep">&#9670;</span>
-                <span>DIGITAL HEALTH</span><span class="sep">&#9670;</span>
-                <span>PRIVACY-PRESERVING ML</span><span class="sep">&#9670;</span>
-                <span>ASSISTIVE TECHNOLOGY</span><span class="sep">&#9670;</span>
-                <span>HCI &amp; ACCESSIBILITY</span><span class="sep">&#9670;</span>
-                <span>UX RESEARCH</span><span class="sep">&#9670;</span>
-                <span>EMBEDDED SYSTEMS</span><span class="sep">&#9670;</span>
-                <span>TinyML</span><span class="sep">&#9670;</span>
-                <span>WIFI SENSING</span><span class="sep">&#9670;</span>
-                <span>DIGITAL HEALTH</span><span class="sep">&#9670;</span>
-                <span>PRIVACY-PRESERVING ML</span><span class="sep">&#9670;</span>
-                <span>ASSISTIVE TECHNOLOGY</span><span class="sep">&#9670;</span>
-            </div>
-        </div>
+    <div class="head-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#papers">Papers</a></li>
+      <li><a href="about.html#experience">Experience</a></li>
+      <li><a href="Samiul_Islam_CV.pdf" download>Download CV</a></li>
+      <li><a href="mailto:asm.samiislam@gmail.com">Email me</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
 
-    <section class="section work" id="work">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">01 / FEATURED WORK</span>
-                <h2 class="section-heading">Selected Projects</h2>
-            </div>
-
-            <div class="case-card reveal">
-                <div class="case-media case-media--screenshot">
-                    <video muted loop preload="metadata" poster="Portfolio/Portable_CSI_Signal_App_web.png">
-                        <source src="Portfolio/smm.mp4" type="video/mp4">
-                    </video>
-                    <div class="case-overlay">
-                        <button class="play-btn play-video-btn" aria-label="Play Video">
-                            <i class="fas fa-play"></i>
-                            <span>Play Video</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="case-info">
-                    <div class="case-meta">
-                        <span class="case-company">CPI LAB, IAT, BUET</span>
-                        <span class="case-year">2026</span>
-                    </div>
-                    <h3 class="case-title">WiFi CSI Sensing for Autism Screening</h3>
-                    <p class="case-desc">Three works using WiFi channel state information (CSI) to detect stereotypical motor movements (SMM), an early sign of autism:<br>&#8226; Paper: SMMNet-FedHE, accepted at IEEE TENCON 2026, detects SMM with federated learning and homomorphic encryption, with accuracy above 80%<br>&#8226; Real-time SMM monitoring: recognizes hand flapping and body rocking from WiFi signals as they happen (see video)<br>&#8226; Easy mobile setup: a portable system that records CSI remotely and moves easily between sites. Its app, CSI Studio, connects two ESP32 receivers, shows the signal live, labels each recording and saves the data</p>
-                    <div class="case-tags">
-                        <span>WiFi CSI</span><span>Autism Screening</span><span>Federated Learning</span><span>Real-Time Monitoring</span><span>ESP32</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="case-card case-card--reverse reveal">
-                <div class="case-media">
-                    <video muted loop preload="metadata" poster="Portfolio/VSAAS.jpg">
-                        <source src="Portfolio/VSAAS.mp4" type="video/mp4">
-                    </video>
-                    <div class="case-overlay">
-                        <button class="play-btn play-video-btn" aria-label="Play Video">
-                            <i class="fas fa-play"></i>
-                            <span>Play Video</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="case-info">
-                    <div class="case-meta">
-                        <span class="case-company">SONGEUN R&amp;D (SRRD)</span>
-                        <span class="case-year">2023 &#8212; 2024</span>
-                    </div>
-                    <h3 class="case-title">AI-Powered Video Surveillance as a Service (VSaaS) Platform</h3>
-                    <p class="case-desc">Designed the complete UI/UX for a CCTV-based AI video analytics platform &#8212; from intelligent monitoring dashboards to real-time alert systems. Delivered user flows, schema diagrams, and interaction design for a Korea-operated SaaS product.</p>
-                    <div class="case-tags">
-                        <span>UI/UX Design</span><span>AI Software</span><span>SaaS Platform</span><span>Dashboard</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="case-card reveal">
-                <div class="case-media">
-                    <video muted loop preload="metadata">
-                        <source src="Portfolio/Game UX.mp4" type="video/mp4">
-                    </video>
-                    <div class="case-overlay">
-                        <button class="play-btn play-video-btn" aria-label="Play Video">
-                            <i class="fas fa-play"></i>
-                            <span>Play Video</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="case-info">
-                    <div class="case-meta">
-                        <span class="case-company">SONGEUN R&amp;D (SRRD)</span>
-                        <span class="case-year">2023</span>
-                    </div>
-                    <h3 class="case-title">Game UX &#8212; Refined Mechanics & Visual Design</h3>
-                    <p class="case-desc">Additional game UX work featuring refined gameplay mechanics, enhanced visual polish, and improved engagement patterns. Iterated on user testing feedback to optimize the experience.</p>
-                    <div class="case-tags">
-                        <span>Game Design</span><span>Prototyping</span><span>User Testing</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="case-card case-card--reverse reveal">
-                <div class="case-media case-slideshow slides-3">
-                    <img class="slide" src="Portfolio/NSU.jpg" alt="NSU HR Club event activity" loading="lazy">
-                    <img class="slide" src="Portfolio/NSU1.jpg" alt="NSU HR Club team members" loading="lazy">
-                    <img class="slide" src="Portfolio/NSU2.jpg" alt="NSU HR Club campus event" loading="lazy">
-                </div>
-                <div class="case-info">
-                    <div class="case-meta">
-                        <span class="case-company">NSU HR CLUB</span>
-                        <span class="case-year">March 2022 &#8212; October 2023</span>
-                    </div>
-                    <h3 class="case-title">Vice President, NSU HR Club, North South University</h3>
-                    <p class="case-desc">&#8226; Organized HR SPEAKS OUT 4.0 seminar with 700+ attendees<br>&#8226; Led IT, promotional, and strategic planning activities<br>&#8226; Managed recruitment of 300+ members<br>Sub-Executive (November 2020 &#8212; March 2022) | Senior Member (March 2020 &#8212; November 2020)</p>
-                    <div class="case-tags">
-                        <span>Club Leadership</span><span>Event Management</span><span>Campus Engagement</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="case-card reveal">
-                <div class="case-media case-slideshow slides-2">
-                    <img class="slide" src="Portfolio/Leading Red Crescent.jpg" alt="Leading Bangladesh Red Crescent Society activity" loading="lazy">
-                    <img class="slide" src="Portfolio/Leading Red Crescent1.JPG" alt="Leading Bangladesh Red Crescent Society leadership event" loading="lazy">
-                    <div class="case-overlay">
-                        <button class="play-btn expand-img-btn" aria-label="View Image">
-                            <i class="fas fa-expand"></i>
-                            <span>View</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="case-info">
-                    <div class="case-meta">
-                        <span class="case-company">COMMUNITY SERVICE</span>
-                        <span class="case-year">2013 &#8212; 2016</span>
-                    </div>
-                    <h3 class="case-title">Leadership &#8212; Bangladesh Red Crescent Society</h3>
-                    <p class="case-desc">Led disaster relief operations as Unit Leader, coordinating relief aid to 100+ flood-affected families. Trained team members in disaster management certified by Canadian Red Cross. Managed 100+ active and 300 regular members.</p>
-                    <div class="case-tags">
-                        <span>Leadership</span><span>Disaster Relief</span><span>Community Impact</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section about" id="about">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">02 / ABOUT</span>
-                <h2 class="section-heading">What I Do</h2>
-            </div>
-
-            <div class="about-intro reveal">
-                <div class="about-statement">
-                    <p class="big-text">I create technology that makes a <em>difference</em>. For me, design and research aren't separate disciplines &#8212; they're two sides of the same mission: understanding people and building solutions that truly serve them.</p>
-                </div>
-                <div class="about-details">
-                    <p>With a <strong>Computer Science</strong> background (BSc, CUM LAUDE from North South University) and currently pursuing my <strong>MSc in Management of Technology</strong> at the Institute of Appropriate Technology (IAT), BUET, I bring both technical rigor and design thinking to every project.</p>
-                    <p>At the <strong>Cyber Physical Intelligence (CPI) Lab</strong>, my work spans a <strong>sensor glove for Bangla Sign Language</strong>, <strong>WiFi sensing for early autism screening</strong>, and a <strong>scabies screening app now used by doctors</strong>. Before that, I designed <strong>AI-powered SaaS platforms</strong> for a Korea-operated company. I thrive where research meets real-world impact.</p>
-                </div>
-            </div>
-
-            <div class="expertise-grid reveal">
-                <div class="expertise-card">
-                    <span class="expertise-num">01</span>
-                    <h4>UX Research & Design</h4>
-                    <p>User-centered interfaces for complex systems. From wireframes to high-fidelity prototypes in Figma, grounded in research.</p>
-                </div>
-                <div class="expertise-card">
-                    <span class="expertise-num">02</span>
-                    <h4>AI & Machine Learning</h4>
-                    <p>Building intelligent systems &#8212; from on-device sign recognition with a 1D CNN to privacy-preserving federated learning for healthcare.</p>
-                </div>
-                <div class="expertise-card">
-                    <span class="expertise-num">03</span>
-                    <h4>IoT & Embedded Systems</h4>
-                    <p>Building wearable and wireless sensing systems with ESP32, MPU-6050 motion sensors, flex sensors, and WiFi CSI.</p>
-                </div>
-
-            </div>
-
-            <div class="stats-row reveal">
-                <div class="stat">
-                    <span class="stat-num" data-count="6">0</span>
-                    <span class="stat-text">Research<br>Projects</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-num" data-count="3">0</span>
-                    <span class="stat-text">UX/Design<br>Projects</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-num" data-count="8">0</span>
-                    <span class="stat-text">Awards &amp;<br>Honors</span>
-                </div>
-
-            </div>
-
-            <div class="skills-strip reveal">
-                <div class="skill-group">
-                    <h5>Languages</h5>
-                    <div class="pills">
-                        <span>Python</span><span>C/C++</span><span>Java</span><span>JavaScript</span><span>Swift</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h5>Design</h5>
-                    <div class="pills">
-                        <span>Figma</span><span>UI/UX</span><span>Wireframing</span><span>Prototyping</span><span>AutoCAD</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h5>Web & Mobile</h5>
-                    <div class="pills">
-                        <span>HTML/CSS</span><span>Bootstrap</span><span>SQL</span><span>iOS (Swift)</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h5>ML & Hardware</h5>
-                    <div class="pills">
-                        <span>TensorFlow</span><span>TenSEAL</span><span>NumPy</span><span>Pandas</span><span>ESP32</span><span>MPU-6050</span><span>WiFi CSI</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section research" id="research">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">03 / ACADEMIC WORK</span>
-                <h2 class="section-heading">Academic Work</h2>
-            </div>
-
-            <div class="research-list">
-                <article class="research-item reveal">
-                    <div class="research-status-badge ongoing">In Use</div>
-                    <h3>ScabieSense: Scabies Detection, Treatment Guidance &amp; Outbreak Mapping</h3>
-                    <p class="research-authors">CPI Lab, IAT, BUET &#183; RISE-BUET Project &#8220;From Rash to Remedy: Tackling Scabies with a One-Stop Digital Healthcare Solution&#8221; &#8212; Tahsina Farah Sanam (PI), Tawhida Islam, Mahmudul Mohtasim, <strong>A. S. M. Samiul Islam</strong> (Research Assistant)</p>
-                    <p class="research-desc">An AI-assisted, one-stop digital solution for scabies detection, treatment guidance, and outbreak mapping, developed under a Memorandum of Agreement between the Bangladesh Academy of Dermatology (BAD) and IAT, BUET, led by Dr. Sanam as Principal Investigator through RISE-BUET. The work is funded and supported by the International League of Dermatology and BAD. It is now being used by doctors screening students in different madrasas, the primary target group. I designed the clinical-AI pipeline (questionnaire scoring, image analysis, fallback logic) and the mobile UX.</p>
-                    <div class="research-pills">
-                        <span>Mobile Health</span><span>Clinical AI</span><span>Outbreak Mapping</span><span>Public Health</span>
-                    </div>
-                </article>
-
-                <article class="research-item reveal">
-                    <div class="research-status-badge ongoing">Ongoing</div>
-                    <h3>IoT and LLM-Based Bangla Sign Language (BdSL) Recognition Using a Wearable Smart Glove</h3>
-                    <p class="research-authors">M.Sc. Thesis &#8212; CPI Lab, IAT, BUET. Supervisor: Tahsina Farah Sanam. First-author manuscript almost ready to submit.</p>
-                    <p class="research-desc">A sensor glove with four flex sensors and an MPU-6050 motion sensor, trained on 1,369 samples of 23 Bangla Sign Language signs from one signer, 12 of them mental-health terms. A 1D CNN recognizes signs with 97.2% accuracy in 0.37 ms per sign; on recording sessions it had never seen, macro-F1 fell to 0.733, and the motion sensors alone generalized better than the full glove. An offline language model turns recognized signs into a sentence, spoken only after the user confirms. The next version, now in progress, is a lighter glove with six motion sensors and no flex sensors, built on comfortable gaming gloves that fit any hand size and redesigned after user-experience research. Proposal approved by BUET's Committee for Advanced Studies and Research.</p>
-                    <div class="research-pills">
-                        <span>Wearables</span><span>TinyML</span><span>1D CNN</span><span>Language Models</span><span>HCI</span><span>Assistive Technology</span>
-                    </div>
-                </article>
-
-                <article class="research-item reveal">
-                    <div class="research-status-badge completed">Accepted</div>
-                    <h3>SMMNet-FedHE: Privacy-Preserving Deep Learning-Based Framework for Stereotypical Motor Movement Monitoring with WiFi CSI Data</h3>
-                    <p class="research-authors">Ahsanul Islam, <strong>A. S. M. Samiul Islam</strong>, Tahsina Farah Sanam &#8212; CPI Lab, IAT, BUET &#183; accepted at IEEE TENCON 2026</p>
-                    <p class="research-desc">A privacy-preserving framework combining federated learning and homomorphic encryption for contactless detection of stereotypical motor movements, an early marker for autism screening. Multi-domain features from WiFi CSI data reach accuracy above 80% in centralized and federated settings.</p>
-                    <div class="research-pills">
-                        <span>Federated Learning</span><span>Homomorphic Encryption</span><span>WiFi CSI</span><span>Privacy</span>
-                    </div>
-                </article>
-
-                <article class="research-item reveal">
-                    <div class="research-status-badge ongoing">Submitted</div>
-                    <h3>Wi-SMM: Detection of Stereotypical Motor Movements for Early Screening of Autism Spectrum Disorder Using WiFi CSI-Based Dataset</h3>
-                    <p class="research-authors">Mahmudul Mohtasim, Ahsanul Islam, <strong>A. S. M. Samiul Islam</strong>, Tahsina Farah Sanam (Member, IEEE)</p>
-                    <p class="research-desc">A novel WiFi Channel State Information (CSI) based dataset and detection framework for identifying stereotypical motor movements as early behavioral markers of ASD. Leveraging wireless sensing for non-intrusive, contactless screening. A new portable setup now collects CSI data remotely and moves easily between sites.</p>
-                    <div class="research-pills">
-                        <span>WiFi CSI</span><span>Autism Screening</span><span>Deep Learning</span><span>Wireless Sensing</span><span>Healthcare AI</span>
-                    </div>
-                </article>
-
-                                <article class="research-item reveal">
-                    <div class="research-status-badge completed">Completed</div>
-                    <h3>BD Pedestrian & Overtaking Action Recognition for Driver Assistance</h3>
-                    <p class="research-authors">Undergraduate Research &#8212; North South University</p>
-                    <p class="research-desc">Collected and annotated 10+ hours of video dataset. Developed computer vision algorithms for real-time action recognition and improved recognition accuracy for driver assistance systems in Bangladesh.</p>
-                    <div class="research-pills">
-                        <span>Deep Learning</span><span>Computer Vision</span><span>Action Recognition</span>
-                    </div>
-                </article>
-
-                <article class="research-item reveal">
-                    <div class="research-status-badge completed">Completed</div>
-                    <h3>Hakuna Matata &#8212; Mental Health Social Network Platform</h3>
-                    <p class="research-authors">Undergraduate Research &#8212; North South University</p>
-                    <p class="research-desc">Designed user-centered interfaces for a mental health community platform. Conducted user research on engagement patterns and applied HCI principles for accessible digital environments.</p>
-                    <div class="research-pills">
-                        <span>HCI</span><span>UX Research</span><span>Mental Health</span><span>Web Design</span>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="section education" id="education">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">04 / EDUCATION</span>
-                <h2 class="section-heading">Academic Background</h2>
-            </div>
-
-            <div class="education-grid reveal">
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="edu-content">
-                        <span class="edu-period">Oct 2024 &#8212; Present</span>
-                        <h3>M.Sc. in Management of Technology</h3>
-                        <p class="edu-inst">Bangladesh University of Engineering and Technology (BUET)</p>
-                        <p class="edu-detail">Institute of Appropriate Technology</p>
-                        <div class="edu-highlight">
-                            <span class="edu-gpa">CGPA 3.67 / 4.00</span>
-                            <span class="edu-note">Thesis Defence pending</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-university"></i></div>
-                    <div class="edu-content">
-                        <span class="edu-period">2019 &#8212; 2023</span>
-                        <h3>B.Sc. in Computer Science and Engineering</h3>
-                        <p class="edu-inst">North South University</p>
-                        <p class="edu-detail">50% Merit Scholarship Recipient</p>
-                        <div class="edu-highlight">
-                            <span class="edu-gpa">CGPA 3.59 / 4.00</span>
-                            <span class="edu-badge">CUM LAUDE</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-school"></i></div>
-                    <div class="edu-content">
-                        <span class="edu-period">2016 &#8212; 2018</span>
-                        <h3>Higher Secondary Certificate (HSC)</h3>
-                        <p class="edu-inst">Govt. Azizul Haque College, Bogura</p>
-                        <p class="edu-detail">Science Group</p>
-                        <div class="edu-highlight">
-                            <span class="edu-gpa">GPA 5.00 / 5.00</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section activities" id="activities">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">05 / ACTIVITIES</span>
-                <h2 class="section-heading">Leadership & Activities</h2>
-            </div>
-
-            <div class="activities-list">
-                <div class="activity-card reveal">
-                    <div class="activity-header">
-                        <div class="activity-role">
-                            <h3>Vice President</h3>
-                            <p class="activity-org">NSU HR Club &middot; North South University</p>
-                        </div>
-                        <span class="activity-period">Mar 2022 &#8212; Oct 2023</span>
-                    </div>
-                    <ul class="activity-highlights">
-                        <li>Organized <strong>"HR SPEAKS OUT 4.0"</strong> seminar with <strong>700+ attendees</strong></li>
-                        <li>Led IT, promotional, and strategic planning initiatives</li>
-                        <li>Managed recruitment drives with <strong>300+ new members</strong></li>
-                    </ul>
-                </div>
-
-                <div class="activity-card reveal">
-                    <div class="activity-header">
-                        <div class="activity-role">
-                            <h3>Sub-Executive</h3>
-                            <p class="activity-org">NSU HR Club &middot; North South University</p>
-                        </div>
-                        <span class="activity-period">Nov 2020 &#8212; Mar 2022</span>
-                    </div>
-                    <ul class="activity-highlights">
-                        <li>Contributed to event logistics and member coordination</li>
-                        <li>Supported strategic planning and club operations</li>
-                    </ul>
-                </div>
-
-                <div class="activity-card reveal">
-                    <div class="activity-header">
-                        <div class="activity-role">
-                            <h3>Unit Leader</h3>
-                            <p class="activity-org">Bangladesh Red Crescent Society</p>
-                        </div>
-                        <span class="activity-period">2013 &#8212; 2016</span>
-                    </div>
-                    <ul class="activity-highlights">
-                        <li>Coordinated relief aid to <strong>100+ flood-affected families</strong></li>
-                        <li>Trained team members in disaster management (Canadian Red Cross certified)</li>
-                        <li>Managed <strong>100+ active</strong> and <strong>300 regular</strong> members</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section experience" id="experience">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">06 / EXPERIENCE</span>
-                <h2 class="section-heading">Career Timeline</h2>
-            </div>
-
-            <div class="exp-timeline">
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2026</span>
-                        <span class="exp-range">Jan 2026 &#8212; Present</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot active-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>Research Assistant (Part-time), ScabieSense Project</h3>
-                        <p class="exp-org">CPI Lab, IAT, BUET &#183; appointed through RISE, BUET</p>
-                        <ul>
-                            <li>Project: &#8220;From Rash to Remedy: Tackling Scabies with a One-Stop Digital Healthcare Solution&#8221;</li>
-                            <li>Designed the clinical-AI pipeline and mobile UX, developed with the Bangladesh Academy of Dermatology</li>
-                            <li>Now used by doctors screening madrasa students, the primary target group</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2024</span>
-                        <span class="exp-range">Nov 2024 &#8212; Present</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot active-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>Postgraduate Research Fellow</h3>
-                        <p class="exp-org">Cyber Physical Intelligence (CPI) Lab, Institute of Appropriate Technology, BUET</p>
-                        <ul>
-                            <li>M.Sc. thesis: Bangla Sign Language sensor glove (97.2% accuracy with a 1D CNN) and an offline language-model sentence builder</li>
-                            <li>WiFi CSI sensing for early autism screening, with a paper accepted at IEEE TENCON 2026</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2024</span>
-                        <span class="exp-range">Oct 2024 &#8212; Present</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot active-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>M.Sc. in Management of Technology</h3>
-                        <p class="exp-org">Bangladesh University of Engineering and Technology (BUET)</p>
-                        <p class="exp-note">CGPA: 3.67/4.00 (Thesis Defence pending)</p>
-                    </div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2023</span>
-                        <span class="exp-range">Aug 2023 &#8212; Apr 2024</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>UI/UX Designer & Researcher</h3>
-                        <p class="exp-org">SongEun Research and Development (SRRD), Dhaka (Korea-operated)</p>
-                        <ul>
-                            <li>Designed AI-powered CCTV-based VSaaS platform</li>
-                            <li>Created user flows, schema diagrams, and game UI</li>
-                            <li>Designed user diagrams for connected chat software</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2019</span>
-                        <span class="exp-range">2019 &#8212; 2023</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>B.Sc. in Computer Science and Engineering</h3>
-                        <p class="exp-org">North South University</p>
-                        <p class="exp-note">CGPA: 3.59/4.00 &middot; 50% Merit Scholarship &middot; <strong>CUM LAUDE</strong></p>
-                    </div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-period">
-                        <span class="exp-year">2021</span>
-                        <span class="exp-range">Jun 2021 &#8212; Jan 2022</span>
-                    </div>
-                    <div class="exp-line"><div class="exp-dot"></div></div>
-                    <div class="exp-content">
-                        <h3>Teaching Assistant</h3>
-                        <p class="exp-org">Dept. of Mathematics & Physics, North South University</p>
-                        <ul>
-                            <li>Assisted five professors in course delivery and assessment</li>
-                            <li>Provided academic consultation to undergraduates</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section achievements" id="achievements">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">07 / ACHIEVEMENTS</span>
-                <h2 class="section-heading">Recognition</h2>
-            </div>
-
-            <div class="achievements-list reveal">
-                <div class="ach-item">
-                    <span class="ach-year">2026</span>
-                    <div class="ach-info">
-                        <h4>Creative Visionary</h4>
-                        <p>Shahid Smrity Hall, BUET &#8212; end-to-end design for the Intra Hall Games 2026 (August 2026)</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">&mdash;</span>
-                    <div class="ach-info">
-                        <h4>Best Poster Design Award</h4>
-                        <p>Inter-Hall July Uprising Competition, BUET</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">2025</span>
-                    <div class="ach-info">
-                        <h4>Startup Incubator Selection</h4>
-                        <p>ICSETEP Project (Asian Development Bank-funded), Department of CSE, BUET</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">2024</span>
-                    <div class="ach-info">
-                        <h4>UIHP Pre-seed Grant</h4>
-                        <p>Team Arora, Cohort IC5, University Innovation Hub, BUET</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">2022</span>
-                    <div class="ach-info">
-                        <h4>CUM LAUDE Distinction</h4>
-                        <p>North South University</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">2019</span>
-                    <div class="ach-info">
-                        <h4>50% Merit Scholarship</h4>
-                        <p>North South University (2019&#8211;2022)</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">&mdash;</span>
-                    <div class="ach-info">
-                        <h4>17th Position &#8212; 3rd Bangladesh Physics Olympiad</h4>
-                        <p>National Level Competition</p>
-                    </div>
-                </div>
-                <div class="ach-item">
-                    <span class="ach-year">&mdash;</span>
-                    <div class="ach-info">
-                        <h4>Divisional 2nd Runner Up &#8212; Math Olympiad</h4>
-                        <p>9th & 10th Bangladesh Math Olympiad</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section certs" id="certifications">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">08 / CREDENTIALS</span>
-                <h2 class="section-heading">Certifications</h2>
-            </div>
-
-            <div class="certs-grid reveal">
-                <a href="https://coursera.org/verify/BAWJ48R6L7BA" target="_blank" class="cert-item">
-                    <div class="cert-icon"><i class="fas fa-diagram-project"></i></div>
-                    <div>
-                        <h4>Advanced Learning Algorithms</h4>
-                        <p>DeepLearning.AI & Stanford University &middot; Coursera</p>
-                        <span class="cert-date">November 2026</span>
-                    </div>
-                    <i class="fas fa-arrow-up-right-from-square cert-arrow"></i>
-                </a>
-                <a href="https://coursera.org/verify/6I4AZ2IH4ANS" target="_blank" class="cert-item">
-                    <div class="cert-icon"><i class="fas fa-brain"></i></div>
-                    <div>
-                        <h4>Supervised Machine Learning</h4>
-                        <p>DeepLearning.AI & Stanford University &middot; Coursera</p>
-                        <span class="cert-date">August 2025</span>
-                    </div>
-                    <i class="fas fa-arrow-up-right-from-square cert-arrow"></i>
-                </a>
-                <a href="https://lnkd.in/dDCmw4MP" target="_blank" class="cert-item">
-                    <div class="cert-icon"><i class="fab fa-google"></i></div>
-                    <div>
-                        <h4>Google UX Design Professional Certificate</h4>
-                        <p>7-course specialization: UX, wireframing, prototyping, Figma</p>
-                        <span class="cert-date">Google &middot; Coursera</span>
-                    </div>
-                    <i class="fas fa-arrow-up-right-from-square cert-arrow"></i>
-                </a>
-                <a href="https://www.udemy.com/certificate/UC-31cfe125-f6cb-405c-9432-e008b56b7f0f/" target="_blank" class="cert-item">
-                    <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
-                    <div>
-                        <h4>Complete Web Development Bootcamp</h4>
-                        <p>Full-stack web development</p>
-                        <span class="cert-date">Udemy &middot; September 2021</span>
-                    </div>
-                    <i class="fas fa-arrow-up-right-from-square cert-arrow"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="contact-content reveal">
-                <span class="section-label">09 / CONTACT</span>
-                <h2 class="contact-headline">Let's have<br>a <em>Chat</em>.</h2>
-                <p class="contact-sub">Interested in research collaborations, design projects, or just want to connect? I'd love to hear from you.</p>
-                <a href="mailto:asm.samiislam@gmail.com" class="contact-email">asm.samiislam@gmail.com</a>
-                <div class="contact-links">
-                    <a href="https://www.linkedin.com/in/asm-samiislam" target="_blank">
-                        <i class="fab fa-linkedin-in"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/SamiIslam03" target="_blank">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="tel:+8801763747425">
-                        <i class="fas fa-phone"></i>
-                        <span>+880-1763-747425</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 A. S. M. Samiul Islam</p>
-            <p class="footer-location"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</p>
-        </div>
-    </footer>
-
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>
-        <div class="lightbox-content" id="lightboxContent"></div>
+<section class="hero">
+  <div class="wrap">
+    <p class="hello"><img class="avatar" src="assets/img/portrait.webp" width="640" height="675" alt="">Hi, I'm <span class="sig">Sami<svg class="sig-line" viewBox="70 -14 62 44" aria-hidden="true"><path d="M72.37,26.34 L73.88,25.35 L75.28,24.27 L76.66,23.20 L78.02,22.12 L79.38,21.06 L80.74,20.02 L82.10,18.98 L83.46,17.96 L84.82,16.95 L86.17,15.95 L87.53,14.97 L88.90,13.99 L90.26,13.03 L91.63,12.08 L93.00,11.15 L94.38,10.22 L95.76,9.30 L97.14,8.39 L98.53,7.50 L99.92,6.61 L101.32,5.73 L102.73,4.86 L104.15,4.00 L105.57,3.14 L107.00,2.30 L108.44,1.46 L109.89,0.63 L111.35,-0.19 L112.82,-1.01 L114.30,-1.82 L115.79,-2.63 L117.29,-3.44 L118.80,-4.26 L120.31,-5.11 L121.82,-6.01 L123.45,-6.55 L125.10,-7.08 L126.77,-7.58 L128.44,-8.06 L130.13,-8.52 L129.87,-9.48 L128.17,-9.02 L126.48,-8.54 L124.81,-8.03 L123.15,-7.51 L121.50,-6.96 L119.74,-6.73 L118.01,-6.40 L116.31,-6.00 L114.62,-5.54 L112.95,-5.05 L111.29,-4.52 L109.65,-3.95 L108.02,-3.34 L106.41,-2.70 L104.81,-2.02 L103.23,-1.30 L101.66,-0.56 L100.12,0.23 L98.59,1.04 L97.08,1.89 L95.58,2.77 L94.11,3.69 L92.66,4.64 L91.22,5.62 L89.81,6.64 L88.42,7.68 L87.05,8.76 L85.70,9.87 L84.38,11.01 L83.08,12.17 L81.80,13.37 L80.54,14.60 L79.31,15.86 L78.11,17.15 L76.93,18.47 L75.78,19.82 L74.66,21.20 L73.57,22.61 L72.53,24.07 L71.63,25.66Z"/></svg></span></p>
+    <h1>I build things that sense people, and the apps that make them useful.</h1>
+    <p class="hero-sub">A glove that reads Bangla Sign Language, WiFi that notices repetitive movements, and a screening app doctors use in madrasas. MSc researcher at BUET, Dhaka. Part engineer, part UX designer.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="Samiul_Islam_CV.pdf" download>Download CV</a>
     </div>
+  </div>
+  <div class="trace-wrap">
+    <svg class="trace" viewBox="0 0 1200 260" preserveAspectRatio="none" role="img" aria-label="Motion and finger-bend readings from the glove while signing thanks"><path class="t-main" pathLength="1" d="M0.0,92.2 C2.2,92.1 9.0,91.9 13.5,91.8 C18.0,91.6 22.5,90.9 27.0,91.1 C31.5,91.2 36.0,92.7 40.4,92.6 C44.9,92.6 49.4,90.7 53.9,90.7 C58.4,90.8 62.9,92.7 67.4,92.8 C71.9,93.0 76.4,91.6 80.9,91.6 C85.4,91.6 89.9,93.0 94.4,92.9 C98.9,92.9 103.4,91.1 107.9,91.4 C112.4,91.7 116.9,92.7 121.3,94.7 C125.8,96.8 130.3,91.7 134.8,103.8 C139.3,115.9 143.8,144.3 148.3,167.3 C152.8,190.4 157.3,230.5 161.8,242.0 C166.3,253.5 170.8,240.9 175.3,236.2 C179.8,231.5 184.3,220.8 188.8,213.7 C193.3,206.7 197.8,200.0 202.2,193.9 C206.7,187.8 211.2,188.6 215.7,177.1 C220.2,165.5 224.7,138.3 229.2,124.6 C233.7,110.9 238.2,99.5 242.7,94.6 C247.2,89.8 251.7,92.3 256.2,95.5 C260.7,98.7 265.2,113.8 269.7,113.6 C274.2,113.5 278.7,99.8 283.1,94.6 C287.6,89.4 292.1,83.9 296.6,82.6 C301.1,81.4 305.6,85.5 310.1,87.2 C314.6,88.9 319.1,92.5 323.6,92.8 C328.1,93.0 332.6,89.7 337.1,88.6 C341.6,87.5 346.1,86.6 350.6,86.2 C355.1,85.7 359.6,85.8 364.0,86.1 C368.5,86.3 373.0,89.1 377.5,87.6 C382.0,86.2 386.5,76.8 391.0,77.1 C395.5,77.5 400.0,94.3 404.5,89.8 C409.0,85.3 413.5,53.5 418.0,50.1 C422.5,46.7 427.0,66.6 431.5,69.3 C436.0,72.0 440.4,67.2 444.9,66.2 C449.4,65.2 453.9,61.4 458.4,63.3 C462.9,65.2 467.4,72.7 471.9,77.4 C476.4,82.1 480.9,89.7 485.4,91.4 C489.9,93.1 494.4,87.3 498.9,87.7 C503.4,88.2 507.9,93.5 512.4,94.1 C516.9,94.6 521.3,91.8 525.8,91.2 C530.3,90.7 534.8,91.1 539.3,90.7 C543.8,90.4 548.3,89.1 552.8,89.1 C557.3,89.1 561.8,90.2 566.3,90.7 C570.8,91.2 575.3,92.0 579.8,92.2 C584.3,92.3 588.8,91.6 593.3,91.6 C597.8,91.7 602.2,92.7 606.7,92.5 C611.2,92.4 615.7,90.6 620.2,90.7 C624.7,90.7 629.2,92.6 633.7,92.8 C638.2,93.0 642.7,92.0 647.2,91.7 C651.7,91.4 656.2,91.6 660.7,91.0 C665.2,90.5 669.7,88.5 674.2,88.5 C678.7,88.4 683.1,90.0 687.6,90.6 C692.1,91.2 696.6,91.7 701.1,92.1 C705.6,92.5 710.1,93.1 714.6,93.0 C719.1,92.9 723.6,91.9 728.1,91.7 C732.6,91.4 737.1,91.6 741.6,91.6 C746.1,91.6 750.6,91.8 755.1,91.8 C759.6,91.8 764.0,91.6 768.5,91.8 C773.0,92.0 777.5,92.9 782.0,92.9 C786.5,92.8 791.0,91.6 795.5,91.5 C800.0,91.3 804.5,91.7 809.0,92.0 C813.5,92.3 818.0,93.0 822.5,93.2 C827.0,93.4 831.5,93.4 836.0,93.3 C840.4,93.2 844.9,92.9 849.4,92.5 C853.9,92.1 858.4,91.0 862.9,91.0 C867.4,91.0 871.9,93.8 876.4,92.7 C880.9,91.6 885.4,92.4 889.9,84.2 C894.4,75.9 898.9,52.2 903.4,43.3 C907.9,34.3 912.4,34.4 916.9,30.4 C921.3,26.5 925.8,21.5 930.3,19.4 C934.8,17.4 939.3,14.4 943.8,18.0 C948.3,21.6 952.8,34.8 957.3,40.7 C961.8,46.6 966.3,55.2 970.8,53.4 C975.3,51.6 979.8,30.3 984.3,29.9 C988.8,29.4 993.3,47.0 997.8,50.9 C1002.2,54.9 1006.7,51.6 1011.2,53.6 C1015.7,55.6 1020.2,62.3 1024.7,63.2 C1029.2,64.1 1033.7,61.5 1038.2,59.1 C1042.7,56.7 1047.2,49.0 1051.7,49.0 C1056.2,48.9 1060.7,57.3 1065.2,58.7 C1069.7,60.2 1074.2,55.9 1078.7,57.8 C1083.1,59.8 1087.6,65.1 1092.1,70.2 C1096.6,75.2 1101.1,87.2 1105.6,88.1 C1110.1,89.0 1114.6,77.3 1119.1,75.8 C1123.6,74.4 1128.1,76.5 1132.6,79.2 C1137.1,81.9 1141.6,91.1 1146.1,92.0 C1150.6,92.9 1155.1,84.9 1159.6,84.7 C1164.0,84.5 1168.5,89.3 1173.0,90.7 C1177.5,92.2 1182.0,89.8 1186.5,93.4 C1191.0,97.0 1197.8,109.3 1200.0,112.5"/><path class="t-accent" pathLength="1" d="M0.0,59.3 C2.2,59.1 9.0,58.0 13.5,58.1 C18.0,58.3 22.5,60.1 27.0,60.2 C31.5,60.3 36.0,58.5 40.4,58.6 C44.9,58.7 49.4,60.7 53.9,60.9 C58.4,61.0 62.9,59.6 67.4,59.4 C71.9,59.2 76.4,59.5 80.9,59.5 C85.4,59.5 89.9,59.0 94.4,59.2 C98.9,59.3 103.4,60.6 107.9,60.3 C112.4,60.0 116.9,59.6 121.3,57.4 C125.8,55.1 130.3,53.5 134.8,46.9 C139.3,40.4 143.8,19.7 148.3,18.0 C152.8,16.3 157.3,23.4 161.8,36.5 C166.3,49.5 170.8,79.2 175.3,96.2 C179.8,113.3 184.3,127.6 188.8,138.8 C193.3,150.0 197.8,156.5 202.2,163.4 C206.7,170.2 211.2,178.0 215.7,179.9 C220.2,181.9 224.7,179.8 229.2,175.2 C233.7,170.5 238.2,156.8 242.7,152.1 C247.2,147.3 251.7,148.2 256.2,146.6 C260.7,145.0 265.2,140.1 269.7,142.6 C274.2,145.1 278.7,158.3 283.1,161.6 C287.6,164.9 292.1,163.7 296.6,162.4 C301.1,161.2 305.6,153.9 310.1,154.1 C314.6,154.3 319.1,162.9 323.6,163.6 C328.1,164.2 332.6,159.0 337.1,158.1 C341.6,157.2 346.1,158.0 350.6,158.2 C355.1,158.3 359.6,159.8 364.0,159.0 C368.5,158.3 373.0,157.5 377.5,153.8 C382.0,150.0 386.5,139.3 391.0,136.7 C395.5,134.0 400.0,134.9 404.5,137.7 C409.0,140.5 413.5,147.3 418.0,153.2 C422.5,159.2 427.0,167.8 431.5,173.4 C436.0,178.9 440.4,181.5 444.9,186.5 C449.4,191.4 453.9,197.9 458.4,203.0 C462.9,208.2 467.4,211.6 471.9,217.2 C476.4,222.8 480.9,232.7 485.4,236.8 C489.9,241.0 494.4,243.6 498.9,242.0 C503.4,240.4 507.9,231.7 512.4,227.2 C516.9,222.7 521.3,217.1 525.8,215.0 C530.3,212.8 534.8,214.3 539.3,214.2 C543.8,214.2 548.3,213.8 552.8,214.7 C557.3,215.5 561.8,218.5 566.3,219.2 C570.8,219.9 575.3,219.0 579.8,218.9 C584.3,218.8 588.8,219.0 593.3,218.7 C597.8,218.4 602.2,217.6 606.7,217.2 C611.2,216.8 615.7,216.1 620.2,216.1 C624.7,216.2 629.2,217.5 633.7,217.3 C638.2,217.1 642.7,215.2 647.2,215.1 C651.7,214.9 656.2,216.3 660.7,216.5 C665.2,216.6 669.7,215.7 674.2,215.7 C678.7,215.7 683.1,216.3 687.6,216.6 C692.1,216.8 696.6,216.9 701.1,217.3 C705.6,217.7 710.1,218.9 714.6,218.8 C719.1,218.7 723.6,217.0 728.1,216.8 C732.6,216.6 737.1,217.9 741.6,217.5 C746.1,217.2 750.6,214.9 755.1,214.7 C759.6,214.4 764.0,215.8 768.5,215.9 C773.0,216.0 777.5,215.0 782.0,215.3 C786.5,215.6 791.0,217.0 795.5,217.8 C800.0,218.7 804.5,220.3 809.0,220.3 C813.5,220.2 818.0,218.5 822.5,217.7 C827.0,216.9 831.5,216.0 836.0,215.5 C840.4,215.0 844.9,213.7 849.4,214.6 C853.9,215.4 858.4,218.4 862.9,220.4 C867.4,222.3 871.9,224.8 876.4,226.5 C880.9,228.2 885.4,231.4 889.9,230.5 C894.4,229.6 898.9,225.6 903.4,221.3 C907.9,217.1 912.4,211.6 916.9,205.1 C921.3,198.5 925.8,189.0 930.3,182.0 C934.8,175.1 939.3,166.2 943.8,163.3 C948.3,160.3 952.8,166.3 957.3,164.2 C961.8,162.1 966.3,155.2 970.8,150.9 C975.3,146.6 979.8,143.1 984.3,138.7 C988.8,134.2 993.3,131.0 997.8,124.4 C1002.2,117.8 1006.7,103.4 1011.2,98.9 C1015.7,94.3 1020.2,100.4 1024.7,97.3 C1029.2,94.1 1033.7,84.1 1038.2,80.0 C1042.7,75.8 1047.2,75.9 1051.7,72.3 C1056.2,68.6 1060.7,60.3 1065.2,58.0 C1069.7,55.7 1074.2,59.4 1078.7,58.5 C1083.1,57.6 1087.6,53.8 1092.1,52.6 C1096.6,51.4 1101.1,53.4 1105.6,51.4 C1110.1,49.3 1114.6,42.0 1119.1,40.4 C1123.6,38.8 1128.1,41.1 1132.6,41.8 C1137.1,42.4 1141.6,43.9 1146.1,44.4 C1150.6,44.9 1155.1,44.8 1159.6,44.9 C1164.0,45.1 1168.5,44.8 1173.0,45.2 C1177.5,45.7 1182.0,46.4 1186.5,47.7 C1191.0,48.9 1197.8,51.7 1200.0,52.5"/><path class="t-soft" pathLength="1" d="M0.0,110.4 C2.2,110.4 9.0,110.5 13.5,110.5 C18.0,110.6 22.5,110.7 27.0,110.7 C31.5,110.8 36.0,110.8 40.4,110.8 C44.9,110.8 49.4,110.6 53.9,110.7 C58.4,110.7 62.9,111.2 67.4,111.2 C71.9,111.2 76.4,110.9 80.9,110.8 C85.4,110.7 89.9,110.6 94.4,110.7 C98.9,110.7 103.4,110.9 107.9,111.1 C112.4,111.2 116.9,110.4 121.3,111.4 C125.8,112.4 130.3,108.6 134.8,117.1 C139.3,125.7 143.8,145.1 148.3,162.9 C152.8,180.7 157.3,210.7 161.8,223.9 C166.3,237.1 170.8,245.4 175.3,242.0 C179.8,238.6 184.3,218.8 188.8,203.2 C193.3,187.7 197.8,163.4 202.2,148.6 C206.7,133.8 211.2,125.3 215.7,114.5 C220.2,103.7 224.7,89.1 229.2,83.7 C233.7,78.4 238.2,80.8 242.7,82.3 C247.2,83.9 251.7,86.8 256.2,93.2 C260.7,99.6 265.2,117.4 269.7,120.7 C274.2,124.0 278.7,115.3 283.1,113.0 C287.6,110.8 292.1,108.0 296.6,107.2 C301.1,106.4 305.6,107.7 310.1,108.2 C314.6,108.8 319.1,110.3 323.6,110.6 C328.1,110.9 332.6,110.0 337.1,110.1 C341.6,110.2 346.1,111.0 350.6,111.0 C355.1,111.0 359.6,109.6 364.0,110.2 C368.5,110.8 373.0,111.9 377.5,114.4 C382.0,117.0 386.5,118.5 391.0,125.5 C395.5,132.4 400.0,150.2 404.5,156.0 C409.0,161.7 413.5,156.1 418.0,159.9 C422.5,163.6 427.0,175.3 431.5,178.5 C436.0,181.6 440.4,178.9 444.9,178.5 C449.4,178.2 453.9,178.5 458.4,176.5 C462.9,174.4 467.4,169.3 471.9,166.2 C476.4,163.2 480.9,164.2 485.4,158.3 C489.9,152.4 494.4,138.0 498.9,130.8 C503.4,123.6 507.9,118.2 512.4,115.2 C516.9,112.3 521.3,113.9 525.8,113.1 C530.3,112.3 534.8,110.4 539.3,110.5 C543.8,110.6 548.3,113.6 552.8,113.9 C557.3,114.2 561.8,112.1 566.3,112.1 C570.8,112.2 575.3,114.3 579.8,114.0 C584.3,113.7 588.8,110.8 593.3,110.2 C597.8,109.6 602.2,110.4 606.7,110.5 C611.2,110.5 615.7,110.7 620.2,110.5 C624.7,110.4 629.2,109.5 633.7,109.5 C638.2,109.6 642.7,110.9 647.2,111.0 C651.7,111.1 656.2,109.9 660.7,110.0 C665.2,110.0 669.7,110.9 674.2,111.3 C678.7,111.8 683.1,112.7 687.6,112.7 C692.1,112.8 696.6,112.2 701.1,111.8 C705.6,111.5 710.1,111.1 714.6,110.8 C719.1,110.4 723.6,110.1 728.1,109.9 C732.6,109.6 737.1,109.0 741.6,109.3 C746.1,109.5 750.6,111.2 755.1,111.4 C759.6,111.6 764.0,110.6 768.5,110.4 C773.0,110.2 777.5,110.0 782.0,110.3 C786.5,110.7 791.0,112.2 795.5,112.4 C800.0,112.6 804.5,111.7 809.0,111.3 C813.5,111.0 818.0,110.5 822.5,110.1 C827.0,109.8 831.5,109.0 836.0,109.2 C840.4,109.4 844.9,111.2 849.4,111.2 C853.9,111.2 858.4,110.7 862.9,109.3 C867.4,107.8 871.9,106.6 876.4,102.5 C880.9,98.4 885.4,95.2 889.9,84.8 C894.4,74.3 898.9,50.9 903.4,39.8 C907.9,28.7 912.4,20.3 916.9,18.0 C921.3,15.7 925.8,23.3 930.3,26.1 C934.8,28.9 939.3,31.3 943.8,34.7 C948.3,38.0 952.8,45.9 957.3,46.0 C961.8,46.1 966.3,35.8 970.8,35.1 C975.3,34.3 979.8,40.0 984.3,41.2 C988.8,42.5 993.3,42.9 997.8,42.7 C1002.2,42.6 1006.7,39.8 1011.2,40.2 C1015.7,40.6 1020.2,46.3 1024.7,45.4 C1029.2,44.6 1033.7,34.2 1038.2,34.9 C1042.7,35.6 1047.2,45.2 1051.7,49.6 C1056.2,53.9 1060.7,55.1 1065.2,61.0 C1069.7,66.8 1074.2,79.5 1078.7,84.8 C1083.1,90.1 1087.6,91.5 1092.1,92.6 C1096.6,93.7 1101.1,94.5 1105.6,91.6 C1110.1,88.6 1114.6,74.7 1119.1,74.9 C1123.6,75.1 1128.1,89.3 1132.6,92.6 C1137.1,96.0 1141.6,94.7 1146.1,95.0 C1150.6,95.2 1155.1,93.6 1159.6,94.1 C1164.0,94.5 1168.5,95.4 1173.0,97.4 C1177.5,99.5 1182.0,104.2 1186.5,106.4 C1191.0,108.6 1197.8,110.0 1200.0,110.7"/><path class="t-soft" pathLength="1" d="M0.0,110.4 C2.2,110.1 9.0,108.1 13.5,108.5 C18.0,109.0 22.5,112.9 27.0,113.1 C31.5,113.4 36.0,110.3 40.4,110.1 C44.9,109.8 49.4,111.7 53.9,111.8 C58.4,111.9 62.9,111.0 67.4,110.6 C71.9,110.2 76.4,109.3 80.9,109.5 C85.4,109.7 89.9,111.6 94.4,111.8 C98.9,111.9 103.4,110.8 107.9,110.4 C112.4,110.1 116.9,108.5 121.3,109.5 C125.8,110.5 130.3,120.2 134.8,116.6 C139.3,113.0 143.8,103.8 148.3,87.8 C152.8,71.8 157.3,32.3 161.8,20.7 C166.3,9.1 170.8,15.4 175.3,18.0 C179.8,20.6 184.3,20.6 188.8,36.0 C193.3,51.5 197.8,90.9 202.2,110.6 C206.7,130.4 211.2,137.6 215.7,154.5 C220.2,171.5 224.7,197.9 229.2,212.5 C233.7,227.0 238.2,237.6 242.7,242.0 C247.2,246.4 251.7,248.7 256.2,239.1 C260.7,229.6 265.2,195.8 269.7,184.7 C274.2,173.5 278.7,171.8 283.1,172.4 C287.6,173.0 292.1,183.4 296.6,188.1 C301.1,192.8 305.6,200.3 310.1,200.6 C314.6,200.9 319.1,190.7 323.6,189.8 C328.1,189.0 332.6,194.6 337.1,195.4 C341.6,196.2 346.1,194.6 350.6,194.4 C355.1,194.3 359.6,195.1 364.0,194.6 C368.5,194.2 373.0,190.3 377.5,191.6 C382.0,192.9 386.5,200.6 391.0,202.5 C395.5,204.4 400.0,202.6 404.5,202.9 C409.0,203.1 413.5,206.7 418.0,204.0 C422.5,201.3 427.0,188.4 431.5,186.6 C436.0,184.8 440.4,195.1 444.9,193.3 C449.4,191.5 453.9,179.4 458.4,175.8 C462.9,172.2 467.4,173.4 471.9,171.6 C476.4,169.8 480.9,165.3 485.4,165.1 C489.9,164.9 494.4,167.0 498.9,170.5 C503.4,173.9 507.9,183.9 512.4,185.8 C516.9,187.7 521.3,182.9 525.8,182.0 C530.3,181.0 534.8,180.0 539.3,180.1 C543.8,180.2 548.3,183.1 552.8,182.5 C557.3,182.0 561.8,177.2 566.3,176.6 C570.8,176.0 575.3,179.5 579.8,179.1 C584.3,178.7 588.8,175.1 593.3,174.1 C597.8,173.2 602.2,173.2 606.7,173.3 C611.2,173.5 615.7,174.7 620.2,175.1 C624.7,175.4 629.2,174.8 633.7,175.3 C638.2,175.7 642.7,178.0 647.2,177.9 C651.7,177.9 656.2,174.9 660.7,175.1 C665.2,175.3 669.7,179.5 674.2,179.1 C678.7,178.7 683.1,173.3 687.6,172.8 C692.1,172.2 696.6,175.8 701.1,175.8 C705.6,175.9 710.1,172.8 714.6,173.2 C719.1,173.5 723.6,177.4 728.1,177.9 C732.6,178.5 737.1,176.7 741.6,176.6 C746.1,176.5 750.6,177.2 755.1,177.4 C759.6,177.5 764.0,177.4 768.5,177.6 C773.0,177.8 777.5,179.3 782.0,178.5 C786.5,177.8 791.0,174.4 795.5,173.2 C800.0,171.9 804.5,171.0 809.0,171.0 C813.5,171.0 818.0,172.2 822.5,173.2 C827.0,174.1 831.5,175.8 836.0,176.8 C840.4,177.8 844.9,178.8 849.4,178.9 C853.9,179.0 858.4,178.1 862.9,177.4 C867.4,176.6 871.9,177.4 876.4,174.5 C880.9,171.6 885.4,160.7 889.9,160.1 C894.4,159.5 898.9,167.9 903.4,170.7 C907.9,173.4 912.4,179.3 916.9,176.8 C921.3,174.3 925.8,158.4 930.3,155.5 C934.8,152.6 939.3,160.7 943.8,159.5 C948.3,158.4 952.8,150.1 957.3,148.8 C961.8,147.5 966.3,155.4 970.8,151.9 C975.3,148.3 979.8,126.2 984.3,127.3 C988.8,128.4 993.3,157.3 997.8,158.4 C1002.2,159.4 1006.7,138.5 1011.2,133.6 C1015.7,128.8 1020.2,131.2 1024.7,129.0 C1029.2,126.9 1033.7,120.3 1038.2,120.6 C1042.7,121.0 1047.2,131.4 1051.7,131.2 C1056.2,130.9 1060.7,118.9 1065.2,119.3 C1069.7,119.6 1074.2,130.5 1078.7,133.3 C1083.1,136.0 1087.6,138.9 1092.1,135.8 C1096.6,132.6 1101.1,115.4 1105.6,114.3 C1110.1,113.2 1114.6,125.1 1119.1,129.0 C1123.6,132.9 1128.1,137.9 1132.6,137.7 C1137.1,137.4 1141.6,131.1 1146.1,127.5 C1150.6,124.0 1155.1,118.2 1159.6,116.4 C1164.0,114.6 1168.5,116.3 1173.0,116.8 C1177.5,117.2 1182.0,119.8 1186.5,119.1 C1191.0,118.4 1197.8,113.6 1200.0,112.5"/><path class="t-soft" pathLength="1" d="M0.0,19.5 C2.2,20.0 9.0,22.1 13.5,22.4 C18.0,22.6 22.5,21.4 27.0,20.9 C31.5,20.4 36.0,19.7 40.4,19.5 C44.9,19.2 49.4,19.2 53.9,19.5 C58.4,19.7 62.9,21.2 67.4,20.9 C71.9,20.7 76.4,18.2 80.9,18.0 C85.4,17.8 89.9,16.3 94.4,19.5 C98.9,22.6 103.4,36.8 107.9,37.0 C112.4,37.3 116.9,23.6 121.3,20.9 C125.8,18.2 130.3,21.2 134.8,20.9 C139.3,20.7 143.8,16.3 148.3,19.5 C152.8,22.6 157.3,37.8 161.8,40.0 C166.3,42.2 170.8,35.1 175.3,32.6 C179.8,30.2 184.3,25.8 188.8,25.3 C193.3,24.8 197.8,11.9 202.2,29.7 C206.7,47.5 211.2,119.3 215.7,132.2 C220.2,145.1 224.7,101.7 229.2,107.3 C233.7,112.9 238.2,143.4 242.7,165.9 C247.2,188.3 251.7,237.6 256.2,242.0 C260.7,246.4 265.2,222.0 269.7,192.2 C274.2,162.5 278.7,83.4 283.1,63.4 C287.6,43.4 292.1,71.9 296.6,72.2 C301.1,72.4 305.6,67.5 310.1,64.8 C314.6,62.2 319.1,57.8 323.6,56.1 C328.1,54.4 332.6,53.6 337.1,54.6 C341.6,55.6 346.1,49.0 350.6,61.9 C355.1,74.9 359.6,122.4 364.0,132.2 C368.5,142.0 373.0,135.1 377.5,120.5 C382.0,105.8 386.5,49.2 391.0,44.4 C395.5,39.5 400.0,70.7 404.5,91.2 C409.0,111.7 413.5,149.8 418.0,167.3 C422.5,184.9 427.0,207.6 431.5,196.6 C436.0,185.6 440.4,120.7 444.9,101.5 C449.4,82.2 453.9,93.6 458.4,81.0 C462.9,68.3 467.4,33.4 471.9,25.3 C476.4,17.3 480.9,24.1 485.4,32.6 C489.9,41.2 494.4,77.3 498.9,76.6 C503.4,75.8 507.9,36.8 512.4,28.2 C516.9,19.7 521.3,25.6 525.8,25.3 C530.3,25.1 534.8,26.3 539.3,26.8 C543.8,27.3 548.3,28.2 552.8,28.2 C557.3,28.2 561.8,26.8 566.3,26.8 C570.8,26.8 575.3,28.0 579.8,28.2 C584.3,28.5 588.8,28.2 593.3,28.2 C597.8,28.2 602.2,28.7 606.7,28.2 C611.2,27.8 615.7,25.1 620.2,25.3 C624.7,25.6 629.2,24.3 633.7,29.7 C638.2,35.1 642.7,58.0 647.2,57.5 C651.7,57.0 656.2,32.2 660.7,26.8 C665.2,21.4 669.7,25.1 674.2,25.3 C678.7,25.6 683.1,27.8 687.6,28.2 C692.1,28.7 696.6,28.5 701.1,28.2 C705.6,28.0 710.1,22.6 714.6,26.8 C719.1,30.9 723.6,52.6 728.1,53.1 C732.6,53.6 737.1,34.1 741.6,29.7 C746.1,25.3 750.6,27.3 755.1,26.8 C759.6,26.3 764.0,26.3 768.5,26.8 C773.0,27.3 777.5,29.2 782.0,29.7 C786.5,30.2 791.0,30.0 795.5,29.7 C800.0,29.5 804.5,22.9 809.0,28.2 C813.5,33.6 818.0,61.4 822.5,61.9 C827.0,62.4 831.5,36.5 836.0,31.2 C840.4,25.8 844.9,30.4 849.4,29.7 C853.9,29.0 858.4,22.1 862.9,26.8 C867.4,31.4 871.9,53.9 876.4,57.5 C880.9,61.2 885.4,39.0 889.9,48.7 C894.4,58.5 898.9,98.3 903.4,116.1 C907.9,133.9 912.4,154.2 916.9,155.6 C921.3,157.1 925.8,135.4 930.3,124.9 C934.8,114.4 939.3,97.3 943.8,92.7 C948.3,88.0 952.8,95.6 957.3,97.1 C961.8,98.5 966.3,103.9 970.8,101.5 C975.3,99.0 979.8,76.8 984.3,82.4 C988.8,88.0 993.3,133.9 997.8,135.1 C1002.2,136.3 1006.7,95.1 1011.2,89.7 C1015.7,84.4 1020.2,99.3 1024.7,102.9 C1029.2,106.6 1033.7,113.2 1038.2,111.7 C1042.7,110.2 1047.2,101.5 1051.7,94.1 C1056.2,86.8 1060.7,73.9 1065.2,67.8 C1069.7,61.7 1074.2,55.8 1078.7,57.5 C1083.1,59.2 1087.6,83.2 1092.1,78.0 C1096.6,72.9 1101.1,35.3 1105.6,26.8 C1110.1,18.2 1114.6,25.1 1119.1,26.8 C1123.6,28.5 1128.1,36.3 1132.6,37.0 C1137.1,37.8 1141.6,33.6 1146.1,31.2 C1150.6,28.7 1155.1,20.9 1159.6,22.4 C1164.0,23.9 1168.5,40.0 1173.0,40.0 C1177.5,40.0 1182.0,25.6 1186.5,22.4 C1191.0,19.2 1197.8,21.2 1200.0,20.9"/></svg>
+    <p class="note"><svg class="note-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34 C 18 30, 34 22, 50 8 M50 8 l-10 2 M50 8 l-1 10"/></svg>Real data: three seconds of me signing <em>thanks</em> with my glove.</p>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <p>Six projects from the last three years. Open any of them to see how I built it.</p>
+    </div>
+    <div class="tiles">
+<a class="tile wide" href="work/glove.html">
+  <div class="tile-media tint-glove"><img class="fill" src="assets/img/glove-wide.webp" width="1400" height="783" alt="A hand in a black glove with flex sensors and a motion sensor, wired to an Arduino, in front of a laptop"></div>
+  <div class="tile-text">
+    <h3>A glove that reads Bangla Sign Language <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>It turns hand signs into spoken sentences, so Deaf people can talk with anyone.</p>
+    <p class="tile-meta">MSc thesis &middot; 2025 to now</p>
+  </div>
+</a>
+<a class="tile" href="work/scabiesense.html">
+  <div class="tile-media tint-scabies"><div class="phones"><img src="assets/img/scabies-1.webp" width="600" height="1305" alt="Screening question in Bangla with two large answer buttons"><img src="assets/img/scabies-2.webp" width="590" height="1298" alt="Screen showing the photo check in progress"></div></div>
+  <div class="tile-text">
+    <h3>ScabieSense <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>A phone app that helps doctors catch scabies early in madrasas and hostels.</p>
+    <p class="tile-meta">Research Assistant &middot; Jan 2026 to now</p>
+  </div>
+</a>
+<a class="tile" href="work/wifi-autism.html">
+  <div class="tile-media tint-wifi"><img class="inset" src="assets/img/smm-poster.webp" width="640" height="264" alt="A volunteer with a blurred face rocking, beside a screen that reads SMM Monitoring"></div>
+  <div class="tile-text">
+    <h3>WiFi sensing for autism screening <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>Using ordinary WiFi to notice movements linked to autism, with no camera in the room.</p>
+    <p class="tile-meta">Co-author, 2 papers &middot; 2025 to 2026</p>
+  </div>
+</a>
+<a class="tile" href="work/csi-studio.html">
+  <div class="tile-media tint-csi"><img class="inset" src="assets/img/csi-studio.webp" width="1600" height="937" alt="CSI Studio window with receiver controls and live signal plots"></div>
+  <div class="tile-text">
+    <h3>CSI Studio and a portable WiFi kit <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>A small kit and an app for studying WiFi sensing in real homes, not just the lab.</p>
+    <p class="tile-meta">Independent &middot; 2026, ongoing</p>
+  </div>
+</a>
+<a class="tile" href="work/sensor-logger.html">
+  <div class="tile-media tint-logger"><svg class="devices" viewBox="0 0 640 400" role="img" aria-label="An Apple Watch, AirPods and an iPhone sending motion data into one recording">
+  <g class="dev">
+    <rect x="70" y="70" width="92" height="40" rx="10" class="band"/>
+    <rect x="70" y="240" width="92" height="40" rx="10" class="band"/>
+    <rect x="56" y="100" width="120" height="150" rx="34" class="body"/>
+    <rect x="70" y="114" width="92" height="122" rx="24" class="screen"/>
+    <path d="M84 176 q10 -26 20 0 t20 0 t20 0" class="wave"/>
+  </g>
+  <g class="dev">
+    <path d="M276 120 a26 26 0 1 1 30 40 v70 a12 12 0 0 1 -24 0 v-62 a26 26 0 0 1 -6 -48z" class="body"/>
+    <path d="M364 120 a26 26 0 1 0 -30 40 v70 a12 12 0 0 0 24 0 v-62 a26 26 0 0 0 6 -48z" class="body"/>
+  </g>
+  <g class="dev">
+    <rect x="452" y="64" width="132" height="250" rx="26" class="body"/>
+    <rect x="464" y="78" width="108" height="222" rx="18" class="screen"/>
+    <path d="M478 190 q9 -30 18 0 t18 0 t18 0 t18 0 t18 0" class="wave"/>
+  </g>
+  <g class="labels">
+    <text x="116" y="320" text-anchor="middle">Watch</text>
+    <text x="116" y="346" text-anchor="middle" class="rate">up to 800 Hz</text>
+    <text x="320" y="320" text-anchor="middle">AirPods</text>
+    <text x="320" y="346" text-anchor="middle" class="rate">50 Hz</text>
+    <text x="518" y="346" text-anchor="middle">iPhone</text>
+    <text x="518" y="372" text-anchor="middle" class="rate">100 Hz</text>
+  </g>
+</svg></div>
+  <div class="tile-text">
+    <h3>Sensor Logger <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>An app that records how you move through your Apple Watch, AirPods and iPhone at once.</p>
+    <p class="tile-meta">Independent &middot; 2026, ongoing</p>
+  </div>
+</a>
+<a class="tile wide" href="work/vsaas.html">
+  <div class="tile-media tint-vsaas"><div class="combo"><img class="combo-main" src="assets/img/vsaas.webp" width="808" height="506" alt="Dark dashboard with camera feeds and a form for adding a camera"><img class="combo-phone" src="assets/img/game-ui-poster.webp" width="616" height="1214" alt="Mobile game screen showing an RSP-7 match between two players"></div></div>
+  <div class="tile-text">
+    <h3>Video analytics platform and game UI <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+    <p>Screens for AI security cameras, and a mobile game built on top.</p>
+    <p class="tile-meta">UI/UX job &middot; Aug 2023 to Apr 2024</p>
+  </div>
+</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro-about" aria-labelledby="about-h">
+  <div class="wrap about-teaser">
+    <img class="teaser-photo" src="assets/img/portrait.webp" width="640" height="675" loading="lazy" alt="Portrait of Samiul Islam">
+    <div>
+      <h2 id="about-h">A bit about me</h2>
+      <p>I studied computer science at North South University, designed interfaces for a Korea-operated video analytics company, and now do research at BUET while finishing an MSc in Management of Technology.</p>
+      <p>That mix shows in my work. I care how a sensor is wired, whether the accuracy number is honest, and how the screen feels in someone's hand.</p>
+      <p><a class="link-arrow" href="about.html">More about me, my papers and experience &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-kicker">Have a role, a project or a question?</p>
+    <p class="foot-mail"><a href="mailto:asm.samiislam@gmail.com">asm.samiislam@gmail.com</a>
+      <button class="copy-btn" type="button" data-copy="asm.samiislam@gmail.com">Copy</button></p>
+    <div class="foot-row">
+      <ul class="foot-links">
+        <li><a href="https://www.linkedin.com/in/asm-samiislam">LinkedIn</a></li>
+        <li><a href="https://github.com/SamiIslam03">GitHub</a></li>
+        <li><a href="Samiul_Islam_CV.pdf" download>CV (PDF)</a></li>
+        <li><a href="tel:+8801763747425">+880 1763 747425</a></li>
+      </ul>
+      <p class="foot-note">Samiul Islam, Dhaka. Updated December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="main.js?v=20261231i"></script>
 </body>
 </html>
